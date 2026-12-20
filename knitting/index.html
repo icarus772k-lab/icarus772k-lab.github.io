@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뜨개 게이지·실 소요량 계산기 | 코·단 환산, 대체실 볼 수, 바늘 호수표</title>
+<meta name="description" content="도안 게이지와 내 스와치 게이지를 넣으면 필요한 코·단수와 완성 사이즈를 바로 계산해요. 대체실 볼 수 계산, 대바늘·코바늘 호수↔mm 변환표, 니팅아이오나 뜨개 도안 5종 링크까지 한 페이지에.">
+<meta name="keywords" content="뜨개 게이지 계산기, 뜨개 게이지, 스와치 게이지, 코 단 환산, 실 소요량 계산, 대체실 볼수, 대바늘 호수 mm, 코바늘 호수 mm, 니팅아이오나, 뜨개 도안">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#b25b43">
+<!-- [배포 시 교체] 아래 canonical / og:url 을 실제 도메인·경로로 바꾸세요 -->
+<link rel="canonical" href="https://icarus772k-lab.github.io/knitting/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="뜨개 게이지·실 소요량 계산기">
+<meta property="og:description" content="도안 게이지와 내 스와치만 넣으면 필요한 코·단수, 완성 사이즈, 대체실 볼 수를 바로 계산. 바늘 호수표와 니팅아이오나 도안 링크 포함.">
+<meta property="og:url" content="https://icarus772k-lab.github.io/knitting/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://icarus772k-lab.github.io/knitting/#app",
+  "name": "뜨개 게이지·실 소요량 계산기",
+  "url": "https://icarus772k-lab.github.io/knitting/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "description": "도안 게이지와 내 스와치 게이지를 비교해 필요한 코·단수와 완성 사이즈를 계산하고, 대체실 볼 수와 대바늘·코바늘 호수↔mm를 확인하는 무료 웹 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "도안 게이지와 내 스와치 게이지를 비교한 코·단 환산",
+    "목표 사이즈에 필요한 코·단수와 예상 완성 사이즈 계산",
+    "니팅아이오나 도안 프리셋 3종(모란결 복조리가방·소소리바람 풀오버·한여름 뷔스티에)",
+    "대체실 볼 수 계산(여유율 포함)",
+    "대바늘·코바늘 호수와 mm 변환표"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f0e6;
+  --surface:#fffdf9;
+  --surface-2:#faf5ec;
+  --ink:#32261e;
+  --muted:#7c6b5e;
+  --line:#e6dac9;
+  --accent:#b25b43;
+  --accent-dark:#8b4231;
+  --accent-soft:#f7e4dc;
+  --sage:#5f7757;
+  --sage-soft:#e9f0e4;
+  --amber:#8f6320;
+  --amber-soft:#fbf0dc;
+  --radius:20px;
+  --shadow:0 12px 34px rgba(92,62,42,.08);
+  --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-serif:"Nanum Myeongjo","Noto Serif KR",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+  background-color:var(--bg);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(178,91,67,.035) 0 2px,transparent 2px 9px),
+    repeating-linear-gradient(-45deg,rgba(95,119,87,.03) 0 2px,transparent 2px 9px),
+    linear-gradient(180deg,#f9f4ec 0%,#f4ecdf 100%);
+  background-attachment:fixed;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent-dark)}
+button,input,select{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- hero & nav ---------- */
+.hero{max-width:1120px;margin:0 auto;padding:30px 18px 10px;display:flex;gap:18px;align-items:center}
+.hero-icon{width:68px;height:68px;flex:0 0 auto;filter:drop-shadow(0 6px 10px rgba(139,66,49,.14))}
+.eyebrow{margin:0 0 4px;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--accent)}
+.hero h1{margin:0;font-family:var(--font-serif);font-size:clamp(24px,4.2vw,34px);line-height:1.25;letter-spacing:-.01em}
+.hero-sub{margin:8px 0 0;font-size:14.5px;color:var(--muted);max-width:640px}
+.toc{position:sticky;top:0;z-index:20;background:rgba(249,244,236,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc-inner{max-width:1120px;margin:0 auto;padding:9px 14px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--ink);padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.toc a:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* ---------- layout ---------- */
+.layout{max-width:1120px;margin:0 auto;padding:22px 14px 44px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:22px;min-width:0}
+.sidebar{display:flex;flex-direction:column;gap:16px;position:sticky;top:66px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow);scroll-margin-top:74px}
+.card-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent-dark);font-family:var(--font-serif);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.card h2{margin:0;font-family:var(--font-serif);font-size:21px;line-height:1.3}
+.card .sub{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+h3{margin:0 0 10px;font-size:15px;line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+h3 small{font-weight:500;font-size:12px;color:var(--muted)}
+
+/* ---------- chips & preset ---------- */
+.preset-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.preset-label{font-size:12.5px;font-weight:700;color:var(--muted);margin-right:2px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.chip:hover{border-color:var(--accent);color:var(--accent-dark)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(178,91,67,.28)}
+.chip:focus-visible,.btn:focus-visible,.link-btn:focus-visible,input:focus-visible,select:focus-visible,.toc a:focus-visible{outline:3px solid rgba(178,91,67,.35);outline-offset:2px}
+.preset-info{margin-top:12px;padding:12px 14px;border-radius:13px;background:var(--accent-soft);color:#5b3025;font-size:13px;line-height:1.65}
+.preset-info strong{display:inline-block;margin-right:4px;font-size:13.5px}
+.preset-info a{font-weight:700;white-space:nowrap;margin-left:4px}
+.preset-info[hidden]{display:none}
+
+/* ---------- fields ---------- */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fieldbox,.panel{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:15px 15px 14px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.35}
+.field label .opt{font-weight:500;color:#a3907f}
+.field input,.field select{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-variant-numeric:tabular-nums;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,91,67,.14);outline:none}
+.field input::placeholder{color:#b6a797}
+.link-btn{appearance:none;border:none;background:none;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);cursor:pointer}
+.link-btn:hover{background:#f1d3c7}
+.helper{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.select-field{margin-bottom:14px}
+.select-field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.select-field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px}
+.select-field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,91,67,.14);outline:none}
+
+/* ---------- results ---------- */
+.diff-banner{display:block;margin:14px 0;padding:13px 15px;border-radius:14px;font-size:14px;line-height:1.65;border:1px solid transparent}
+.diff-banner strong{font-weight:800}
+.diff-banner.good{background:var(--sage-soft);border-color:#cbdcc2;color:#31442b}
+.diff-banner.warn{background:var(--amber-soft);border-color:#ecd6ac;color:#5d4317}
+.diff-banner.neutral{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+.diff-banner .tip{display:block;margin-top:5px;font-size:12.5px;color:var(--muted)}
+.result{margin-top:13px;padding:15px 16px;border-radius:15px;background:#fff;border:1px dashed #dccdba}
+.result-label{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--sage)}
+.result-big{margin-top:3px;font-size:clamp(24px,4.6vw,32px);font-weight:800;line-height:1.28;letter-spacing:-.02em;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.result-big .u{font-size:.5em;font-weight:700;color:var(--muted);margin:0 3px 0 2px;letter-spacing:0}
+.result-sub{margin-top:7px;font-size:13px;color:var(--muted);line-height:1.6}
+.result-sub strong{color:var(--ink)}
+.result-empty{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.yarn-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 16px;margin-bottom:6px}
+.yarn-lines>div{display:flex;flex-direction:column;gap:1px}
+.yl-label{font-size:12px;font-weight:700;color:var(--sage)}
+.yarn-lines strong{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.yarn-lines small{font-size:12px;color:var(--muted)}
+.yarn-result .result-label{margin-top:10px}
+.footnote{margin:13px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+/* ---------- needle ---------- */
+.lookup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:11px;align-items:end;margin-bottom:15px}
+.lookup-result{margin:0;padding:10px 13px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.55;min-height:44px;display:flex;align-items:center}
+.lookup-result strong{color:var(--accent-dark)}
+.needle-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.needle-wrap{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:12px 12px 8px;min-width:0}
+.needle-wrap h3{margin:0 0 8px;font-size:14px}
+.needle-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.needle-table th{font-size:11.5px;font-weight:700;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.needle-table td{padding:6px 6px;border-bottom:1px solid rgba(230,218,201,.65);white-space:nowrap}
+.needle-table td:nth-child(2),.needle-table td:nth-child(4){color:var(--muted)}
+.needle-table td.hit{background:var(--sage-soft);color:#31442b;font-weight:800}
+.needle-table tbody tr:last-child td{border-bottom:none}
+
+/* ---------- promo ---------- */
+.promo-card{background:linear-gradient(180deg,#fff8f1 0%,#fdf2e9 100%);border:1px solid #eccfc0;border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow);scroll-margin-top:74px}
+.promo-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.promo-head svg{width:28px;height:28px;flex:0 0 auto}
+.promo-card h2{margin:0;font-family:var(--font-serif);font-size:19px;line-height:1.3}
+.promo-lead{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
+.free-pick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 15px;margin-bottom:12px}
+.badge{display:inline-block;background:var(--sage);color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+.free-pick h3{margin:7px 0 5px;font-size:16.5px;display:block}
+.free-pick p{margin:0 0 12px;font-size:12.8px;color:var(--muted);line-height:1.65}
+.pattern-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.pattern-list a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-decoration:none;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);transition:border-color .15s,transform .15s}
+.pattern-list a:hover{border-color:var(--accent)}
+.pattern-list span{font-size:13.5px;font-weight:700;color:var(--ink)}
+.pattern-list small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;transition:background .15s,box-shadow .15s,transform .15s;text-align:center}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(178,91,67,.28)}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent-dark)}
+.promo-foot{margin:11px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.tip-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;box-shadow:var(--shadow)}
+.tip-card h2{margin:0 0 8px;font-family:var(--font-serif);font-size:17px}
+.tip-card ol{margin:0;padding-left:19px;font-size:13px;color:var(--muted);line-height:1.75}
+.tip-card li strong{color:var(--ink)}
+
+/* ---------- footer ---------- */
+.site-footer{max-width:1120px;margin:0 auto;padding:0 18px 34px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.site-footer p{margin:3px 0}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:static}
+}
+@media (max-width:760px){
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .needle-tables{grid-template-columns:minmax(0,1fr)}
+  .lookup{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lookup-result{grid-column:1 / -1}
+  .hero{padding-top:22px}
+  .hero-icon{width:52px;height:52px}
+  .card{padding:20px 16px}
+}
+@media (max-width:420px){
+  .fields.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .field input{padding:9px 9px;font-size:16px}
+  .result-big{font-size:24px}
+}
+@media print{
+  .toc,.sidebar,.site-footer{display:none}
+  .layout{display:block}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero-icon" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="29" cy="35" r="21" fill="#f3d8c8" stroke="#a9533c" stroke-width="2.5"/>
+    <path d="M11 29 C21 34 39 33 49 26 M9 40 C23 45 41 43 50 35 M21 16 C29 26 33 41 31 56 M36 14 C28 27 26 43 29 56" fill="none" stroke="#a9533c" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M14 51 L56 15" stroke="#5f7757" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="56" cy="15" r="2.8" fill="#5f7757"/>
+  </svg>
+  <div>
+    <p class="eyebrow">KNITTING TOOL · 무료 계산기</p>
+    <h1>뜨개 게이지·실 소요량 계산기</h1>
+    <p class="hero-sub">도안 게이지와 내 스와치만 넣으면 필요한 코·단수와 대체실 볼 수를 바로 계산해요. 대바늘·코바늘 호수표와 니팅아이오나 도안 링크도 함께 담았어요.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="페이지 목차">
+  <div class="toc-inner">
+    <a href="#gauge">01 게이지 환산</a>
+    <a href="#yarn">02 실 소요량</a>
+    <a href="#needle">03 바늘 호수표</a>
+    <a href="#promo">니팅아이오나 도안</a>
+  </div>
+</nav>
+
+<noscript>
+  <p style="max-width:1120px;margin:14px auto 0;padding:0 18px;color:#8b4231;font-weight:700">계산기와 호수 찾기는 자바스크립트가 켜져 있어야 동작해요. 바늘 호수표와 도안 링크는 그대로 볼 수 있어요.</p>
+</noscript>
+
+<div class="layout">
+  <main class="stack">
+
+    <!-- ================= 01 게이지 환산 ================= -->
+    <section class="card" id="gauge" aria-labelledby="gauge-title">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <h2 id="gauge-title">게이지 코·단 환산</h2>
+          <p class="sub">도안 게이지와 내 스와치 게이지를 비교해 필요한 코·단수와 완성 사이즈를 바로 계산해요.</p>
+        </div>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="니팅아이오나 도안 프리셋">
+        <span class="preset-label">도안 프리셋</span>
+        <button type="button" class="chip" data-preset="moran" aria-pressed="false">모란결 복조리가방</button>
+        <button type="button" class="chip" data-preset="sosori" aria-pressed="false">소소리바람 풀오버</button>
+        <button type="button" class="chip" data-preset="bustier" aria-pressed="false">한여름 뷔스티에</button>
+      </div>
+      <div class="preset-info" id="preset-info" hidden></div>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="fieldbox">
+          <h3>도안 게이지 <small>10×10cm 기준</small></h3>
+          <div class="fields">
+            <div class="field">
+              <label for="p-sts">코</label>
+              <input id="p-sts" type="number" inputmode="decimal" min="0" step="0.5" value="30">
+            </div>
+            <div class="field">
+              <label for="p-rows">단</label>
+              <input id="p-rows" type="number" inputmode="decimal" min="0" step="0.5" value="31">
+            </div>
+          </div>
+        </div>
+        <div class="fieldbox">
+          <h3>내 스와치 게이지 <small>10×10cm 기준</small>
+            <button type="button" class="link-btn" id="copy-pattern-gauge">도안과 같게</button>
+          </h3>
+          <div class="fields">
+            <div class="field">
+              <label for="m-sts">코</label>
+              <input id="m-sts" type="number" inputmode="decimal" min="0" step="0.5" value="30">
+            </div>
+            <div class="field">
+              <label for="m-rows">단</label>
+              <input id="m-rows" type="number" inputmode="decimal" min="0" step="0.5" value="31">
+            </div>
+          </div>
+          <p class="helper">스와치는 세탁·블로킹 후 잰 값이 완성 사이즈에 가장 가까워요.</p>
+        </div>
+      </div>
+
+      <div class="diff-banner neutral" id="gauge-diff" aria-live="polite"></div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>목표 사이즈 → 필요한 코·단</h3>
+          <div class="fields">
+            <div class="field">
+              <label for="target-w">가로 폭 또는 둘레 (cm)</label>
+              <input id="target-w" type="number" inputmode="decimal" min="0" step="0.5" value="39">
+            </div>
+            <div class="field">
+              <label for="target-h">세로 길이 (cm)</label>
+              <input id="target-h" type="number" inputmode="decimal" min="0" step="0.5" value="22">
+            </div>
+          </div>
+          <div class="result" id="need-result" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <h3>도안 코·단 → 예상 완성 사이즈</h3>
+          <div class="fields">
+            <div class="field">
+              <label for="given-sts">코수</label>
+              <input id="given-sts" type="number" inputmode="decimal" min="0" step="1" value="117">
+            </div>
+            <div class="field">
+              <label for="given-rows">단수</label>
+              <input id="given-rows" type="number" inputmode="decimal" min="0" step="1" value="68">
+            </div>
+          </div>
+          <div class="result" id="size-result" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="footnote">계산식: 필요 코 = 목표 가로(cm) ÷ 10 × 내 게이지 코(10cm), 단 = 목표 세로 ÷ 10 × 내 게이지 단. 코·단은 가까운 정수로 반올림했어요. 무늬 반복이 있으면 반복 코수의 배수로 맞춰 주세요.</p>
+    </section>
+
+    <!-- [애드센스 자리 · 계산기 아래] 승인 후 adsbygoogle 반응형 <ins> 코드를 여기 넣으세요. 높이를 예약하면 CLS를 줄일 수 있어요. -->
+
+    <!-- ================= 02 실 소요량 ================= -->
+    <section class="card" id="yarn" aria-labelledby="yarn-title">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <h2 id="yarn-title">대체실 볼 수 계산</h2>
+          <p class="sub">도안에 적힌 실 대신 집에 있는 실로 뜰 때, 여유율까지 넣어 필요한 볼 수를 계산해요.</p>
+        </div>
+      </div>
+
+      <div class="select-field">
+        <label for="yarn-preset">도안 실 불러오기</label>
+        <select id="yarn-preset">
+          <option value="">직접 입력</option>
+          <optgroup label="모란결 복조리가방 (아임울2 40g/153m)">
+            <option value="moran-big" selected>큰사이즈 · 바탕 2.5볼 + 배색 3색 각 1볼 (5.5볼)</option>
+            <option value="moran-small">작은사이즈 · 바탕 1.5볼 + 배색 2색 각 1볼 (3.5볼)</option>
+          </optgroup>
+          <optgroup label="소소리바람 풀오버 (KFO merino 50g/250m + mohair 25g/225m)">
+            <option value="sosori-s">S · merino 4볼+@ / mohair 4볼+@</option>
+            <option value="sosori-m">M · merino 5볼 / mohair 5볼</option>
+            <option value="sosori-l">L · merino 5볼+@ / mohair 5볼+@</option>
+          </optgroup>
+          <optgroup label="한여름 뷔스티에 (유니타 50g/158m)">
+            <option value="bustier-sm">SM/ML · 4볼</option>
+            <option value="bustier-xl">XL · 5볼</option>
+          </optgroup>
+          <optgroup label="캔디팝 유아 케이프 (CONFETTI 100g/220m)">
+            <option value="cape-s">S · 약 33g (약 73m)</option>
+            <option value="cape-m">M · 약 37g (약 82m)</option>
+          </optgroup>
+        </select>
+        <p class="helper" id="yarn-preset-note"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="fieldbox">
+          <h3>도안 기준 실</h3>
+          <div class="fields cols-3">
+            <div class="field">
+              <label for="p-yarn-g">1볼당 g</label>
+              <input id="p-yarn-g" type="number" inputmode="decimal" min="0" step="1" value="40">
+            </div>
+            <div class="field">
+              <label for="p-yarn-m">1볼당 m</label>
+              <input id="p-yarn-m" type="number" inputmode="decimal" min="0" step="1" value="153">
+            </div>
+            <div class="field">
+              <label for="p-yarn-balls">필요 볼 수</label>
+              <input id="p-yarn-balls" type="number" inputmode="decimal" min="0" step="0.1" value="5.5">
+            </div>
+          </div>
+        </div>
+        <div class="fieldbox">
+          <h3>내가 가진 대체실</h3>
+          <div class="fields cols-3">
+            <div class="field">
+              <label for="my-yarn-g">1볼당 g <span class="opt">(선택)</span></label>
+              <input id="my-yarn-g" type="number" inputmode="decimal" min="0" step="1" placeholder="예: 40">
+            </div>
+            <div class="field">
+              <label for="my-yarn-m">1볼당 m</label>
+              <input id="my-yarn-m" type="number" inputmode="decimal" min="0" step="1" placeholder="예: 120">
+            </div>
+            <div class="field">
+              <label for="margin">여유율 %</label>
+              <input id="margin" type="number" inputmode="decimal" min="0" step="1" value="10">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result yarn-result" id="yarn-result" aria-live="polite"></div>
+
+      <p class="footnote">계산식: 도안 실 필요 길이 = 도안 실 1볼 m × 필요 볼 수 → 여유율만큼 더한 뒤 → 대체실 1볼 m로 나눠 올림(올림한 볼 수 × 대체실 1볼 m = 확보 길이). 아임울2(40g/153m)·유니타(50g/158m)는 판매처 표기 기준이라 실 라벨을 한 번 더 확인하세요.</p>
+    </section>
+
+    <!-- ================= 03 바늘 호수표 ================= -->
+    <section class="card" id="needle" aria-labelledby="needle-title">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <h2 id="needle-title">대바늘·코바늘 호수 ↔ mm</h2>
+          <p class="sub">한국에서 쓰는 호수는 일본(Clover) 규격 기준이에요. 도안에 '코바늘 4호'처럼 적혀 있으면 4/0호(2.5mm)를 뜻해요.</p>
+        </div>
+      </div>
+
+      <div class="lookup">
+        <div class="field">
+          <label for="needle-mm">바늘 지름 (mm)</label>
+          <input id="needle-mm" type="number" inputmode="decimal" min="0" step="0.05" placeholder="예: 3.75">
+        </div>
+        <div class="field">
+          <label for="needle-type">종류</label>
+          <select id="needle-type">
+            <option value="knit" selected>대바늘</option>
+            <option value="crochet">코바늘 (모사용)</option>
+          </select>
+        </div>
+        <p class="lookup-result" id="needle-lookup-result" aria-live="polite">바늘 지름(mm)을 입력하면 가장 가까운 호수를 찾아 드려요. (예: 3.75, 4.5, 2.5)</p>
+      </div>
+
+      <div class="needle-tables">
+        <div class="needle-wrap">
+          <h3>대바늘 호수표</h3>
+          <table class="needle-table">
+            <caption class="sr-only">대바늘 호수와 지름(mm) 변환표</caption>
+            <thead>
+              <tr><th scope="col">호수</th><th scope="col">지름</th><th scope="col">호수</th><th scope="col">지름</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-needle="knit" data-ho="0호" data-mm="2.1">0호</td><td data-needle="knit" data-mm="2.1">2.1mm</td><td data-needle="knit" data-ho="1호" data-mm="2.4">1호</td><td data-needle="knit" data-mm="2.4">2.4mm</td></tr>
+              <tr><td data-needle="knit" data-ho="2호" data-mm="2.7">2호</td><td data-needle="knit" data-mm="2.7">2.7mm</td><td data-needle="knit" data-ho="3호" data-mm="3">3호</td><td data-needle="knit" data-mm="3">3.0mm</td></tr>
+              <tr><td data-needle="knit" data-ho="4호" data-mm="3.3">4호</td><td data-needle="knit" data-mm="3.3">3.3mm</td><td data-needle="knit" data-ho="5호" data-mm="3.6">5호</td><td data-needle="knit" data-mm="3.6">3.6mm</td></tr>
+              <tr><td data-needle="knit" data-ho="6호" data-mm="3.9">6호</td><td data-needle="knit" data-mm="3.9">3.9mm</td><td data-needle="knit" data-ho="7호" data-mm="4.2">7호</td><td data-needle="knit" data-mm="4.2">4.2mm</td></tr>
+              <tr><td data-needle="knit" data-ho="8호" data-mm="4.5">8호</td><td data-needle="knit" data-mm="4.5">4.5mm</td><td data-needle="knit" data-ho="9호" data-mm="4.8">9호</td><td data-needle="knit" data-mm="4.8">4.8mm</td></tr>
+              <tr><td data-needle="knit" data-ho="10호" data-mm="5.1">10호</td><td data-needle="knit" data-mm="5.1">5.1mm</td><td data-needle="knit" data-ho="11호" data-mm="5.4">11호</td><td data-needle="knit" data-mm="5.4">5.4mm</td></tr>
+              <tr><td data-needle="knit" data-ho="12호" data-mm="5.7">12호</td><td data-needle="knit" data-mm="5.7">5.7mm</td><td data-needle="knit" data-ho="13호" data-mm="6">13호</td><td data-needle="knit" data-mm="6">6.0mm</td></tr>
+              <tr><td data-needle="knit" data-ho="14호" data-mm="6.3">14호</td><td data-needle="knit" data-mm="6.3">6.3mm</td><td data-needle="knit" data-ho="15호" data-mm="6.6">15호</td><td data-needle="knit" data-mm="6.6">6.6mm</td></tr>
+              <tr><td data-needle="knit" data-ho="점보" data-mm="7">점보</td><td data-needle="knit" data-mm="7">7.0mm</td><td data-needle="knit" data-ho="점보" data-mm="8">점보</td><td data-needle="knit" data-mm="8">8.0mm</td></tr>
+              <tr><td data-needle="knit" data-ho="점보" data-mm="9">점보</td><td data-needle="knit" data-mm="9">9.0mm</td><td data-needle="knit" data-ho="점보" data-mm="10">점보</td><td data-needle="knit" data-mm="10">10.0mm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="needle-wrap">
+          <h3>코바늘 호수표 <small>(모사용)</small></h3>
+          <table class="needle-table">
+            <caption class="sr-only">모사용 코바늘 호수와 지름(mm) 변환표</caption>
+            <thead>
+              <tr><th scope="col">호수</th><th scope="col">지름</th><th scope="col">호수</th><th scope="col">지름</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-needle="crochet" data-ho="2/0호" data-mm="2">2/0호</td><td data-needle="crochet" data-mm="2">2.0mm</td><td data-needle="crochet" data-ho="3/0호" data-mm="2.3">3/0호</td><td data-needle="crochet" data-mm="2.3">2.3mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="4/0호" data-mm="2.5">4/0호</td><td data-needle="crochet" data-mm="2.5">2.5mm</td><td data-needle="crochet" data-ho="4.5/0호" data-mm="2.75">4.5/0호</td><td data-needle="crochet" data-mm="2.75">2.75mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="5/0호" data-mm="3">5/0호</td><td data-needle="crochet" data-mm="3">3.0mm</td><td data-needle="crochet" data-ho="5.5/0호" data-mm="3.25">5.5/0호</td><td data-needle="crochet" data-mm="3.25">3.25mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="6/0호" data-mm="3.5">6/0호</td><td data-needle="crochet" data-mm="3.5">3.5mm</td><td data-needle="crochet" data-ho="6.5/0호" data-mm="3.75">6.5/0호</td><td data-needle="crochet" data-mm="3.75">3.75mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="7/0호" data-mm="4">7/0호</td><td data-needle="crochet" data-mm="4">4.0mm</td><td data-needle="crochet" data-ho="7.5/0호" data-mm="4.5">7.5/0호</td><td data-needle="crochet" data-mm="4.5">4.5mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="8/0호" data-mm="5">8/0호</td><td data-needle="crochet" data-mm="5">5.0mm</td><td data-needle="crochet" data-ho="9/0호" data-mm="5.5">9/0호</td><td data-needle="crochet" data-mm="5.5">5.5mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="10/0호" data-mm="6">10/0호</td><td data-needle="crochet" data-mm="6">6.0mm</td><td data-needle="crochet" data-ho="점보" data-mm="7">점보</td><td data-needle="crochet" data-mm="7">7.0mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="점보" data-mm="8">점보</td><td data-needle="crochet" data-mm="8">8.0mm</td><td data-needle="crochet" data-ho="점보" data-mm="9">점보</td><td data-needle="crochet" data-mm="9">9.0mm</td></tr>
+              <tr><td data-needle="crochet" data-ho="점보" data-mm="10">점보</td><td data-needle="crochet" data-mm="10">10.0mm</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="footnote">※ 3.5·3.75·4.0mm처럼 mm 단위로 파는 바늘이 많고, 제조사에 따라 ±0.1~0.3mm 차이가 날 수 있어요. 해외 도안은 호수보다 mm로 맞추는 게 안전해요. 표 수치는 Clover 일본 규격 기준이에요.</p>
+    </section>
+
+  </main>
+
+  <aside class="sidebar">
+
+    <!-- [애드센스 자리 · 사이드바 상단] 300×250 고정 광고나 반응형 광고를 넣으세요. -->
+
+    <!-- ================= 니팅아이오나 도안 카드 ================= -->
+    <section class="promo-card" id="promo" aria-labelledby="promo-title">
+      <div class="promo-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="15" cy="17" r="11" fill="#f3d8c8" stroke="#a9533c" stroke-width="1.8"/>
+          <path d="M5 14 C10 17 20 16 26 12 M4 20 C12 23 22 22 26 18 M11 7 C15 13 17 21 16 28 M19 7 C14 14 13 22 15 28" fill="none" stroke="#a9533c" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <h2 id="promo-title">니팅아이오나 도안 구경하기</h2>
+      </div>
+      <p class="promo-lead">우리말 이름으로 지은 뜨개 도안 5종. 게이지를 맞춘 김에 마음에 드는 도안으로 바로 시작해 보세요.</p>
+
+      <div class="free-pick">
+        <span class="badge">무료 도안</span>
+        <h3>캔디팝 유아 케이프</h3>
+        <p>밑단부터 떠 올라가는 유아용 케이프. 구슬뜨기와 물결 라인으로 귀여움을 더했어요. 대바늘 4.0·4.5mm · 게이지 21.5코×28단(4mm) · S/M 두 사이즈(총길이 9cm, 목둘레 29/31cm) · 기법 그림 예시와 차트가 든 9쪽 PDF.</p>
+        <a class="btn primary" href="https://www.doanity.com/products/cm6pe1e0u001f4lyimct5sndp" target="_blank" rel="noopener">무료 도안 받으러 가기</a>
+      </div>
+
+      <ul class="pattern-list">
+        <li><a href="https://www.doanity.com/products/cmol55ozz002nl504w73d2dti" target="_blank" rel="noopener"><span>모란결 복조리가방</span><small>10,000원 · 대바늘 배색</small></a></li>
+        <li><a href="https://www.doanity.com/products/cm6zqp73l000jbw4eqgr6n2av" target="_blank" rel="noopener"><span>소소리바람 풀오버</span><small>10,000원 · 대바늘 케이블</small></a></li>
+        <li><a href="https://www.doanity.com/products/cmreb2zyn0000ht0aarg7x9ip" target="_blank" rel="noopener"><span>서늘맞이 커버업 가디건</span><small>9,000원 · 코바늘 레이스</small></a></li>
+        <li><a href="https://www.doanity.com/products/cmcoe011i0052l20460ueul8k" target="_blank" rel="noopener"><span>한여름 뷔스티에</span><small>9,000원 · 코바늘</small></a></li>
+      </ul>
+
+      <a class="btn ghost" href="https://www.doanity.com/u/cm60qlucv000lh30q4ql7wbg6/products" target="_blank" rel="noopener">스토어 전체 보기 (5종)</a>
+      <p class="promo-foot">도안 문의·오타 제보: 인스타그램 <a href="https://www.instagram.com/knitting_iona/" target="_blank" rel="noopener">@knitting_iona</a></p>
+    </section>
+
+    <!-- [제휴 링크 자리] 뜨개실·바늘 판매처 제휴가 생기면 이 카드 아래에 넣고, 링크에 rel="sponsored nofollow noopener"와 제휴 고지 문구를 함께 붙이세요. -->
+
+    <section class="tip-card" aria-labelledby="tip-title">
+      <h2 id="tip-title">스와치 게이지 팁</h2>
+      <ol>
+        <li><strong>15×15cm 이상</strong> 떠서 가운데 10cm를 재세요. 가장자리는 말려서 좁게 나와요.</li>
+        <li><strong>세탁·건조(블로킹) 후</strong> 재세요. 도안 게이지도 세탁 후 기준인 경우가 많아요.</li>
+        <li>코·단이 <strong>1~2개</strong> 차이여도 가슴둘레처럼 넓으면 몇 cm 차이가 돼요. 아래 계산기로 꼭 확인하세요.</li>
+      </ol>
+    </section>
+
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <p>계산 결과는 반올림한 참고값이에요. 스와치는 세탁·건조 후 재는 걸 권장해요.</p>
+  <p>도안 정보·가격은 2026-12-20 도아니티 스토어 '니팅아이오나' 페이지에서 확인한 값이에요. 가격과 구성은 판매처에서 다시 확인하세요.</p>
+  <p>뜨개 게이지·실 소요량 계산기 · 무료 도구</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     데이터 — 도아니티 스토어 '니팅아이오나' 도안 페이지에서 확인한 값
+     (2026-12-20 확인)
+     ===================================================================== */
+  var PATTERNS = {
+    moran: {
+      name: '모란결 복조리가방',
+      gauge: { sts: 30, rows: 31 },
+      target: { w: 39, h: 22 },
+      meta: '대바늘 배색 · 바늘 3.5·3.75·4mm · 게이지 30코×31단(4mm 배색 스와치, 세탁 후) · 큰사이즈 가로 39×높이 22cm(바닥·손잡이 제외), 작은사이즈 31×18cm · 아임울2(40g/153m): 큰 바탕 2.5볼+배색 3색 각 1볼 / 작은 바탕 1.5볼+배색 2색 각 1볼. 큰사이즈는 난이도가 조금 있어요.',
+      url: 'https://www.doanity.com/products/cmol55ozz002nl504w73d2dti'
+    },
+    sosori: {
+      name: '소소리바람 풀오버',
+      gauge: { sts: 21, rows: 28 },
+      target: { w: 102, h: 60 },
+      meta: '대바늘 케이블 탑다운 요크 · 바늘 3.75mm(고무단 3.5mm) · 게이지 21코×28단 · 사이즈 S/M/L 가슴둘레 96/102/110cm, 총장 59/60/60cm · KFO merino(50g/250m)+soft silk mohair(25g/225m) 합사, 전 사이즈 약 5볼씩 준비. M 사이즈(가슴둘레 102×총장 60cm)를 기본값으로 넣었어요.',
+      url: 'https://www.doanity.com/products/cm6zqp73l000jbw4eqgr6n2av'
+    },
+    bustier: {
+      name: '한여름 뷔스티에',
+      gauge: { sts: 20, rows: 14 },
+      target: { w: 98, h: 48 },
+      meta: '코바늘 레이스 · 바늘 6호(3.5mm) · 게이지 20코×14단(세탁 후) · 사이즈 SM/ML/XL 가슴둘레 90/98/108cm, 총기장 48/48/49.5cm · 유니타(50g/158m) 4/4/5볼. ML 사이즈(가슴둘레 98×총기장 48cm)를 기본값으로 넣었어요.',
+      url: 'https://www.doanity.com/products/cmcoe011i0052l20460ueul8k'
+    }
+  };
+
+  var YARN_PRESETS = [
+    { id: 'moran-big', g: 40, m: 153, balls: 5.5, note: '모란결 복조리가방 · 큰사이즈 — 아임울2(40g/153m) 바탕 2.5볼 + 배색 3색 각 1볼 = 5.5볼. 배색은 색마다 1볼씩 따로 사야 해요.' },
+    { id: 'moran-small', g: 40, m: 153, balls: 3.5, note: '모란결 복조리가방 · 작은사이즈 — 아임울2(40g/153m) 바탕 1.5볼 + 배색 2색 각 1볼 = 3.5볼.' },
+    { id: 'sosori-s', g: 50, m: 250, balls: 4, note: '소소리바람 풀오버 · S — KFO merino(50g/250m) 4볼+@. soft silk mohair(25g/225m) 4볼+@와 합사하니 모헤어는 따로 계산하세요.' },
+    { id: 'sosori-m', g: 50, m: 250, balls: 5, note: '소소리바람 풀오버 · M — KFO merino(50g/250m) 5볼. soft silk mohair(25g/225m) 5볼과 합사해요.' },
+    { id: 'sosori-l', g: 50, m: 250, balls: 5, note: '소소리바람 풀오버 · L — KFO merino(50g/250m) 5볼+@. soft silk mohair(25g/225m) 5볼+@와 합사해요. 전 사이즈 약 5볼씩 준비하라고 안내돼 있어요.' },
+    { id: 'bustier-sm', g: 50, m: 158, balls: 4, note: '한여름 뷔스티에 · SM/ML — 유니타(50g/158m) 4볼.' },
+    { id: 'bustier-xl', g: 50, m: 158, balls: 5, note: '한여름 뷔스티에 · XL — 유니타(50g/158m) 5볼.' },
+    { id: 'cape-s', g: 100, m: 220, balls: 0.33, note: '캔디팝 유아 케이프 · S — Monster knit CONFETTI(100g/220m) 약 33g = 약 73m.' },
+    { id: 'cape-m', g: 100, m: 220, balls: 0.37, note: '캔디팝 유아 케이프 · M — Monster knit CONFETTI(100g/220m) 약 37g = 약 82m.' }
+  ];
+
+  /* 한국 호수 = 일본(Clover) 규격. 15호/10·0호보다 굵은 바늘은 mm(점보)로 불러요. */
+  var NEEDLES = {
+    knit: [
+      { ho: '0호', mm: 2.1 }, { ho: '1호', mm: 2.4 }, { ho: '2호', mm: 2.7 }, { ho: '3호', mm: 3 },
+      { ho: '4호', mm: 3.3 }, { ho: '5호', mm: 3.6 }, { ho: '6호', mm: 3.9 }, { ho: '7호', mm: 4.2 },
+      { ho: '8호', mm: 4.5 }, { ho: '9호', mm: 4.8 }, { ho: '10호', mm: 5.1 }, { ho: '11호', mm: 5.4 },
+      { ho: '12호', mm: 5.7 }, { ho: '13호', mm: 6 }, { ho: '14호', mm: 6.3 }, { ho: '15호', mm: 6.6 },
+      { ho: '점보', mm: 7 }, { ho: '점보', mm: 8 }, { ho: '점보', mm: 9 }, { ho: '점보', mm: 10 }
+    ],
+    crochet: [
+      { ho: '2/0호', mm: 2 }, { ho: '3/0호', mm: 2.3 }, { ho: '4/0호', mm: 2.5 }, { ho: '4.5/0호', mm: 2.75 },
+      { ho: '5/0호', mm: 3 }, { ho: '5.5/0호', mm: 3.25 }, { ho: '6/0호', mm: 3.5 }, { ho: '6.5/0호', mm: 3.75 },
+      { ho: '7/0호', mm: 4 }, { ho: '7.5/0호', mm: 4.5 }, { ho: '8/0호', mm: 5 }, { ho: '9/0호', mm: 5.5 },
+      { ho: '10/0호', mm: 6 }, { ho: '점보', mm: 7 }, { ho: '점보', mm: 8 }, { ho: '점보', mm: 9 },
+      { ho: '점보', mm: 10 }
+    ]
+  };
+
+  /* =====================================================================
+     순수 계산 함수
+     ===================================================================== */
+  function num(v) {
+    if (typeof v === 'number') return v;
+    var s = String(v == null ? '' : v).trim().replace(',', '.');
+    if (s === '') return NaN;
+    var n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+  function positive(v) {
+    var n = num(v);
+    return (Number.isFinite(n) && n > 0) ? n : null;
+  }
+  function roundTo(n, d) {
+    var p = Math.pow(10, d);
+    return Math.round((n + Number.EPSILON) * p) / p;
+  }
+  function trimZeros(s) {
+    return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s;
+  }
+  function withComma(s) {
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function fmtNum(n, d) {
+    if (!Number.isFinite(n)) return '-';
+    var dd = (d == null) ? 1 : d;
+    var r = roundTo(n, dd);
+    if (Math.abs(r) === 0) r = 0;
+    return withComma(trimZeros(r.toFixed(dd)));
+  }
+  function signedNum(n, d) {
+    var dd = (d == null) ? 0 : d;
+    var v = roundTo(n, dd);
+    if (Math.abs(v) === 0) return '0';
+    return (v > 0 ? '+' : '') + fmtNum(v, dd);
+  }
+  function signedPct(n, d) {
+    return signedNum(n, d == null ? 1 : d) + '%';
+  }
+
+  /* 목표 가로/세로(cm)에 필요한 코/단 */
+  function calcNeedCounts(targetW, targetH, stsPer10, rowsPer10) {
+    return {
+      sts: Math.round(targetW * stsPer10 / 10),
+      rows: Math.round(targetH * rowsPer10 / 10)
+    };
+  }
+
+  /* 도안 코/단을 내(또는 도안) 게이지로 떴을 때 완성 사이즈(cm) */
+  function calcFinishedSize(sts, rows, stsPer10, rowsPer10) {
+    return {
+      w: sts / stsPer10 * 10,
+      h: rows / rowsPer10 * 10
+    };
+  }
+
+  /* 게이지 비교: stsPct>0이면 10cm에 코가 더 많음(더 촘촘) */
+  function gaugeComparison(pSts, pRows, mSts, mRows) {
+    return {
+      stsPct: (mSts - pSts) / pSts * 100,
+      rowsPct: (mRows - pRows) / pRows * 100,
+      widthChangePct: (pSts / mSts - 1) * 100,
+      heightChangePct: (pRows / mRows - 1) * 100
+    };
+  }
+
+  /* 대체실 볼 수: 여유율 포함 필요 길이를 내 실 1볼 길이로 나눠 올림 */
+  function calcYarn(patternMeters, patternBalls, myMeters, marginPct) {
+    var margin = (Number.isFinite(marginPct) && marginPct >= 0) ? marginPct : 0;
+    var neededM = patternMeters * patternBalls;
+    var withMarginM = neededM * (1 + margin / 100);
+    var rawBalls = withMarginM / myMeters;
+    var balls = Math.ceil(rawBalls - 1e-9);
+    var suppliedM = balls * myMeters;
+    return {
+      neededM: neededM,
+      withMarginM: withMarginM,
+      rawBalls: rawBalls,
+      balls: balls,
+      suppliedM: suppliedM,
+      leftoverM: Math.max(0, suppliedM - neededM),
+      marginLeftM: Math.max(0, suppliedM - withMarginM)
+    };
+  }
+
+  /* 가장 가까운 호수 찾기 */
+  function nearestNeedles(mm, type) {
+    var list = (NEEDLES[type] || NEEDLES.knit).map(function (n) {
+      return { ho: n.ho, mm: n.mm, diff: Math.abs(n.mm - mm) };
+    }).sort(function (a, b) { return a.diff - b.diff || a.mm - b.mm; });
+    var best = list[0].diff;
+    return {
+      exact: best < 0.011,
+      nearest: list.filter(function (n) { return n.diff - best < 0.011; }),
+      bestDiff: best
+    };
+  }
+
+  var api = {
+    PATTERNS: PATTERNS,
+    YARN_PRESETS: YARN_PRESETS,
+    NEEDLES: NEEDLES,
+    calcNeedCounts: calcNeedCounts,
+    calcFinishedSize: calcFinishedSize,
+    gaugeComparison: gaugeComparison,
+    calcYarn: calcYarn,
+    nearestNeedles: nearestNeedles,
+    fmtNum: fmtNum
+  };
+  if (typeof globalThis !== 'undefined') globalThis.KnitTool = api;
+  if (typeof window !== 'undefined') window.KnitTool = api;
+
+  /* =====================================================================
+     화면 연결 (브라우저에서만 실행)
+     ===================================================================== */
+  if (typeof document === 'undefined') return;
+
+  function init() {
+    function $(id) { return document.getElementById(id); }
+    var chips = Array.prototype.slice.call(document.querySelectorAll('button[data-preset]'));
+    var needleCells = Array.prototype.slice.call(document.querySelectorAll('td[data-mm]'));
+    var activePreset = null;
+
+    function updateChips() {
+      chips.forEach(function (btn) {
+        var on = btn.getAttribute('data-preset') === activePreset;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function renderPresetInfo() {
+      var box = $('preset-info');
+      if (!activePreset || !PATTERNS[activePreset]) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+      }
+      var p = PATTERNS[activePreset];
+      box.hidden = false;
+      box.innerHTML = '<strong>' + p.name + '</strong> <span class="pi-meta">' + p.meta + '</span>'
+        + ' <a href="' + p.url + '" target="_blank" rel="noopener">도안 보기 ↗</a>';
+    }
+
+    function renderGaugeDiff() {
+      var box = $('gauge-diff');
+      var pS = positive($('p-sts').value), pR = positive($('p-rows').value);
+      var mS = positive($('m-sts').value), mR = positive($('m-rows').value);
+      if (pS == null || pR == null) {
+        box.className = 'diff-banner neutral';
+        box.innerHTML = '도안 게이지를 입력하면 내 스와치와 차이를 알려 드려요.';
+        return;
+      }
+      if (mS == null || mR == null) {
+        box.className = 'diff-banner neutral';
+        box.innerHTML = '내 스와치 게이지를 입력하면 도안과 비교해 드려요.';
+        return;
+      }
+      var g = gaugeComparison(pS, pR, mS, mR);
+      var flatS = Math.abs(g.stsPct) < 0.05;
+      var flatR = Math.abs(g.rowsPct) < 0.05;
+      if (flatS && flatR) {
+        box.className = 'diff-banner good';
+        box.innerHTML = '<strong>게이지가 도안과 같아요.</strong> 도안에 적힌 코·단수를 그대로 따라가면 됩니다.';
+        return;
+      }
+      var parts = [];
+      if (!flatS) {
+        parts.push('가로는 10cm에 ' + fmtNum(Math.abs(mS - pS), 1) + '코 ' + (g.stsPct > 0 ? '더 촘촘하게' : '더 성글게') + '(' + signedPct(g.stsPct, 1) + ')');
+      }
+      if (!flatR) {
+        parts.push('세로는 10cm에 ' + fmtNum(Math.abs(mR - pR), 1) + '단 ' + (g.rowsPct > 0 ? '더 촘촘하게' : '더 성글게') + '(' + signedPct(g.rowsPct, 1) + ')');
+      }
+      var effect = [];
+      if (!flatS) effect.push('가로 ' + signedPct(g.widthChangePct, 1));
+      if (!flatR) effect.push('세로 ' + signedPct(g.heightChangePct, 1));
+      var tip;
+      if (!flatS) {
+        tip = g.stsPct > 0
+          ? '코가 촘촘하게 나왔으니 바늘을 0.25~0.5mm 굵게 바꿔 보거나, 목표 사이즈에 맞게 코수를 다시 계산해 보세요.'
+          : '코가 성글게 나왔으니 바늘을 0.25~0.5mm 가늘게 바꿔 보거나, 목표 사이즈에 맞게 코수를 다시 계산해 보세요.';
+      } else {
+        tip = g.rowsPct > 0
+          ? '단이 촘촘하게 나왔으니 바늘을 0.25~0.5mm 굵게 바꿔 보세요.'
+          : '단이 성글게 나왔으니 바늘을 0.25~0.5mm 가늘게 바꿔 보세요.';
+      }
+      box.className = 'diff-banner warn';
+      box.innerHTML = '도안보다 ' + parts.join(', ') + ' 떴어요. 이대로 같은 코·단수로 뜨면 완성 사이즈가 ' + effect.join(' · ') + ' 달라져요.'
+        + '<span class="tip">' + tip + '</span>';
+    }
+
+    function renderNeedResult() {
+      var out = $('need-result');
+      var pS = positive($('p-sts').value), pR = positive($('p-rows').value);
+      var mS = positive($('m-sts').value), mR = positive($('m-rows').value);
+      var w = positive($('target-w').value), h = positive($('target-h').value);
+      if (mS == null || mR == null) {
+        out.innerHTML = '<p class="result-empty">내 스와치 게이지(코·단)를 입력하면 필요한 코·단수를 계산해 드려요.</p>';
+        return;
+      }
+      if (w == null || h == null) {
+        out.innerHTML = '<p class="result-empty">목표 가로·세로(cm)를 입력해 주세요.</p>';
+        return;
+      }
+      var mine = calcNeedCounts(w, h, mS, mR);
+      var html = '<div class="result-label">내 게이지 기준 필요 수</div>'
+        + '<div class="result-big">' + fmtNum(mine.sts, 0) + '<span class="u">코</span> × ' + fmtNum(mine.rows, 0) + '<span class="u">단</span></div>';
+      if (pS != null && pR != null) {
+        var pat = calcNeedCounts(w, h, pS, pR);
+        var dS = mine.sts - pat.sts, dR = mine.rows - pat.rows;
+        var diff = (dS === 0 && dR === 0)
+          ? '도안 게이지와 같아 조정할 코·단이 없어요.'
+          : '도안 게이지 기준 ' + fmtNum(pat.sts, 0) + '코 × ' + fmtNum(pat.rows, 0) + '단 → <strong>코 ' + signedNum(dS, 0) + ' · 단 ' + signedNum(dR, 0) + '</strong> 조정';
+        html += '<div class="result-sub">' + diff + '</div>';
+      }
+      out.innerHTML = html;
+    }
+
+    function renderSizeResult() {
+      var out = $('size-result');
+      var pS = positive($('p-sts').value), pR = positive($('p-rows').value);
+      var mS = positive($('m-sts').value), mR = positive($('m-rows').value);
+      var sts = positive($('given-sts').value), rows = positive($('given-rows').value);
+      if (mS == null || mR == null) {
+        out.innerHTML = '<p class="result-empty">내 스와치 게이지를 입력하면 완성 사이즈를 계산해 드려요.</p>';
+        return;
+      }
+      if (sts == null || rows == null) {
+        out.innerHTML = '<p class="result-empty">코수와 단수를 입력해 주세요.</p>';
+        return;
+      }
+      var mine = calcFinishedSize(sts, rows, mS, mR);
+      var html = '<div class="result-label">내 게이지로 뜨면 완성 사이즈</div>'
+        + '<div class="result-big">가로 ' + fmtNum(mine.w, 1) + '<span class="u">cm</span> × 세로 ' + fmtNum(mine.h, 1) + '<span class="u">cm</span></div>';
+      if (pS != null && pR != null) {
+        var pat = calcFinishedSize(sts, rows, pS, pR);
+        var cw = (mine.w / pat.w - 1) * 100, ch = (mine.h / pat.h - 1) * 100;
+        html += '<div class="result-sub">도안 게이지 기준 ' + fmtNum(pat.w, 1) + 'cm × ' + fmtNum(pat.h, 1) + 'cm → 가로 '
+          + signedPct(cw, 1) + ' · 세로 ' + signedPct(ch, 1) + '</div>';
+      }
+      out.innerHTML = html;
+    }
+
+    function renderGauge() {
+      renderGaugeDiff();
+      renderNeedResult();
+      renderSizeResult();
+    }
+
+    function renderYarn() {
+      var out = $('yarn-result');
+      var pG = positive($('p-yarn-g').value);
+      var pM = positive($('p-yarn-m').value);
+      var pBalls = positive($('p-yarn-balls').value);
+      var myG = positive($('my-yarn-g').value);
+      var myM = positive($('my-yarn-m').value);
+      var marginRaw = num($('margin').value);
+      var margin = (Number.isFinite(marginRaw) && marginRaw >= 0) ? marginRaw : 0;
+      if (pM == null || pBalls == null) {
+        out.innerHTML = '<p class="result-empty">도안 실의 1볼당 길이(m)와 필요 볼 수를 입력해 주세요.</p>';
+        return;
+      }
+      var neededM = pM * pBalls;
+      var withMarginM = neededM * (1 + margin / 100);
+      var neededG = pG != null ? pG * pBalls : null;
+      var html = '<div class="yarn-lines">'
+        + '<div><span class="yl-label">도안 실 필요량</span><strong>' + fmtNum(neededM, 1) + 'm</strong><small>'
+        + fmtNum(pM, 1) + 'm × ' + fmtNum(pBalls, 2) + '볼' + (neededG != null ? ' · 약 ' + fmtNum(neededG, 1) + 'g' : '') + '</small></div>'
+        + '<div><span class="yl-label">여유율 ' + fmtNum(margin, 1) + '% 포함</span><strong>' + fmtNum(withMarginM, 1) + 'm</strong><small>'
+        + (neededG != null ? '약 ' + fmtNum(neededG * (1 + margin / 100), 1) + 'g' : '여유분 포함 필요 길이') + '</small></div>'
+        + '</div>';
+      if (myM == null) {
+        out.innerHTML = html + '<p class="result-empty">대체실 1볼당 길이(m)를 입력하면 필요한 볼 수를 계산해 드려요.</p>';
+        return;
+      }
+      var r = calcYarn(pM, pBalls, myM, margin);
+      html += '<div class="result-label">대체실 1볼 ' + fmtNum(myM, 1) + 'm 기준</div>'
+        + '<div class="result-big">' + fmtNum(r.balls, 0) + '<span class="u">볼</span></div>'
+        + '<div class="result-sub">' + fmtNum(withMarginM, 1) + 'm ÷ ' + fmtNum(myM, 1) + 'm = ' + fmtNum(r.rawBalls, 2) + ' → 올림 ' + fmtNum(r.balls, 0) + '볼 · 확보 '
+        + fmtNum(r.suppliedM, 1) + 'm' + (myG != null ? ' (약 ' + fmtNum(myG * r.balls, 1) + 'g)' : '') + '<br>'
+        + '도안 실보다 ' + fmtNum(r.leftoverM, 1) + 'm 여유 · 여유율 목표 대비 ' + fmtNum(r.marginLeftM, 1) + 'm 남아요</div>';
+      out.innerHTML = html;
+    }
+
+    function applyPatternPreset(key) {
+      var p = PATTERNS[key];
+      if (!p) return;
+      var pS = $('p-sts'), pR = $('p-rows'), mS = $('m-sts'), mR = $('m-rows');
+      var sameAsPattern = num(mS.value) === num(pS.value) && num(mR.value) === num(pR.value);
+      pS.value = p.gauge.sts;
+      pR.value = p.gauge.rows;
+      if (sameAsPattern) { mS.value = p.gauge.sts; mR.value = p.gauge.rows; }
+      $('target-w').value = p.target.w;
+      $('target-h').value = p.target.h;
+      $('given-sts').value = Math.round(p.target.w * p.gauge.sts / 10);
+      $('given-rows').value = Math.round(p.target.h * p.gauge.rows / 10);
+      activePreset = key;
+      updateChips();
+      renderPresetInfo();
+      renderGauge();
+    }
+
+    function applyYarnPreset(id) {
+      var y = null;
+      for (var i = 0; i < YARN_PRESETS.length; i++) {
+        if (YARN_PRESETS[i].id === id) y = YARN_PRESETS[i];
+      }
+      var note = $('yarn-preset-note');
+      if (!y) {
+        note.textContent = '도안 실을 직접 입력해 주세요. 필요 볼 수에는 바탕·배색을 합친 총 볼 수를 넣으면 됩니다.';
+        renderYarn();
+        return;
+      }
+      $('p-yarn-g').value = y.g;
+      $('p-yarn-m').value = y.m;
+      $('p-yarn-balls').value = y.balls;
+      note.textContent = y.note;
+      renderYarn();
+    }
+
+    function renderNeedleLookup() {
+      var out = $('needle-lookup-result');
+      var mm = positive($('needle-mm').value);
+      var type = $('needle-type').value === 'crochet' ? 'crochet' : 'knit';
+      needleCells.forEach(function (td) {
+        var hit = mm != null && td.dataset.needle === type && Math.abs(Number(td.dataset.mm) - mm) < 0.011;
+        td.classList.toggle('hit', hit);
+      });
+      if (mm == null) {
+        out.textContent = '바늘 지름(mm)을 입력하면 가장 가까운 호수를 찾아 드려요. (예: 3.75, 4.5, 2.5)';
+        return;
+      }
+      var res = nearestNeedles(mm, type);
+      var unit = type === 'crochet' ? '코바늘' : '대바늘';
+      function label(n) {
+        return n.ho === '점보' ? '점보 ' + fmtNum(n.mm, 2) + 'mm' : n.ho + '(' + fmtNum(n.mm, 2) + 'mm)';
+      }
+      if (res.exact) {
+        out.innerHTML = '<strong>' + fmtNum(mm, 2) + 'mm = ' + label(res.nearest[0]) + ' (' + unit + ')</strong>';
+        return;
+      }
+      var cands = res.nearest.map(function (n) {
+        var d = n.mm - mm;
+        return label(n) + ' <span aria-hidden="true">·</span> ' + (d > 0 ? '+' : '') + fmtNum(d, 2) + 'mm 차이';
+      }).join(' 또는 ');
+      out.innerHTML = '딱 맞는 ' + unit + ' 호수는 없어요. 가장 가까운 호수는 <strong>' + cands + '</strong>예요. '
+        + (type === 'knit' ? '3.5·3.75·4mm처럼 mm 단위로 파는 바늘도 많으니 mm 표시를 함께 확인하세요.' : 'mm 표시가 있는 바늘을 고르면 확실해요.');
+    }
+
+    /* 이벤트 */
+    chips.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyPatternPreset(btn.getAttribute('data-preset'));
+      });
+    });
+    ['p-sts', 'p-rows'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        activePreset = null;
+        updateChips();
+        renderPresetInfo();
+        renderGauge();
+      });
+    });
+    ['m-sts', 'm-rows', 'target-w', 'target-h', 'given-sts', 'given-rows'].forEach(function (id) {
+      $(id).addEventListener('input', renderGauge);
+    });
+    $('copy-pattern-gauge').addEventListener('click', function () {
+      $('m-sts').value = $('p-sts').value;
+      $('m-rows').value = $('p-rows').value;
+      renderGauge();
+    });
+
+    $('yarn-preset').addEventListener('change', function () {
+      applyYarnPreset(this.value);
+    });
+    ['p-yarn-g', 'p-yarn-m', 'p-yarn-balls'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        $('yarn-preset').value = '';
+        $('yarn-preset-note').textContent = '도안 실을 직접 입력하고 있어요. 필요 볼 수에는 바탕·배색을 합친 총 볼 수를 넣으세요.';
+        renderYarn();
+      });
+    });
+    ['my-yarn-g', 'my-yarn-m', 'margin'].forEach(function (id) {
+      $(id).addEventListener('input', renderYarn);
+    });
+
+    $('needle-mm').addEventListener('input', renderNeedleLookup);
+    $('needle-type').addEventListener('change', renderNeedleLookup);
+
+    /* 초기 상태: 모란결 복조리가방 프리셋 */
+    applyPatternPreset('moran');
+    applyYarnPreset($('yarn-preset').value || 'moran-big');
+    renderNeedleLookup();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
