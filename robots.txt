@@ -1,0 +1,10 @@
+# robots.txt — 2026년 귀속 연말정산 환급금 계산기
+# 배포 주소: https://icarus772k-lab.github.io/
+#
+# 크롤러에게 색인할 페이지 전체를 허용합니다.
+# (Google AdSense 크롤러 Mediapartners-Google 포함)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://icarus772k-lab.github.io/sitemap.xml

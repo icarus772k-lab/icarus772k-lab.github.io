@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml — 2026년 귀속 연말정산 환급금 계산기
+     배포 주소: https://icarus772k-lab.github.io/
+     검색 등록 시 Google Search Console·네이버 서치어드바이저에 이 주소를 제출합니다. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://icarus772k-lab.github.io/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://icarus772k-lab.github.io/privacy.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+</urlset>
